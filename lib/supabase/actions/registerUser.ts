@@ -1,12 +1,22 @@
 import { supabase } from '@/lib/supabase/supabaseClient';
 
-export const registerUser = async (email: string, password: string) => {
+export const registerUser = async (email: string, password: string, name: string) => {
   
   try {
-    const { data } = await supabase.auth.signUp({
+    const trimmedName = name.trim();
+    if (!trimmedName) {
+      return { success: false, message: 'Name is required.' };
+    }
+
+    const { data, error } = await supabase.auth.signUp({
       email,
       password,
+      options: { data: { name: trimmedName } },
     });
+
+    if (error) {
+      return { success: false, message: error.message };
+    }
     
     return { success: true, message: 'Registration successful!', user: data.user };
   

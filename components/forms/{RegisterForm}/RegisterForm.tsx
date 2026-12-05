@@ -8,7 +8,7 @@ import Form from "@/components/html/{Form}/Form";
 import FormField from "@/components/html/{Form}/{FormField}/FormField";
 
 import { useRedirect } from "@/lib/next/router/hooks/useRedirect";
-import { useUser } from "@/services/[Users]/{User}/state/UserContext";
+import { useAuth } from "@/lib/supabase/auth/state/AuthContext";
 
 export default function RegisterForm() {
   const [formValues, setFormValues] = useState<Record<string, string>>({});
@@ -16,7 +16,7 @@ export default function RegisterForm() {
   const [status, setStatus] = useState<"idle" | "success" | "error" | "loading">("idle");
 
   // Redirect to /user if already logged in
-  const { user } = useUser(); 
+  const { user } = useAuth(); 
   useRedirect(user, '/user');
 
   const statusMessages: Record<"idle" | "success" | "error" | "loading", string | null> = {
@@ -26,7 +26,13 @@ export default function RegisterForm() {
     error: "THIS IS OVERWRITTEN BY DEFAULT ERROR HANDLING IN handleFormSubmit, BUT CAN BE USED FOR CUSTOM MESSAGES IF NEEDED",
   };
 
-  const handleSubmit = handleFormSubmit(registerUser, formValues, setStatus, setMessage, statusMessages);
+  const handleSubmit = handleFormSubmit(
+    (email, password) => registerUser(email, password, formValues.name ?? ""),
+    formValues,
+    setStatus,
+    setMessage,
+    statusMessages,
+  );
 
   return (
     <Form onChange={setFormValues} onSubmit={handleSubmit} className="max-w-sm mx-auto space-y-4 p-6 bg-white rounded shadow">
@@ -36,6 +42,7 @@ export default function RegisterForm() {
         </p>
       )}
 
+      <FormField label="Name" name="name" required />
       <FormField label="Email" name="email" type="email" />
       <FormField label="Password" name="password" type="password" />
 

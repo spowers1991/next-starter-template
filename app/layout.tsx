@@ -4,7 +4,7 @@ import Themes from "@/themes/Themes";
 import Header from "@/components/html/{Header}/Header";
 import Body from "@/components/html/{Body}/Body";
 import Html from "@/components/html/{Html}/Html";
-import { UserProvider } from "@/services/[Users]/{User}/state/UserContext";
+import { AuthProvider } from "@/lib/supabase/auth/state/AuthContext";
 import { MoviesProvider } from "@/services/[Movies]/state/MoviesContext";
 import { PersonsProvider } from "@/services/[Persons]/state/PersonsContext";
 import { FiltersProvider } from "@/lib/filters/state/FiltersContext";
@@ -19,7 +19,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const persons = await getPersons();
   
   return (
-    <UserProvider>
+    <AuthProvider>
       <ThemeProvider themes={Themes}>
         <PersonsProvider initialPersons={persons}>
           <MoviesProvider initialMovies={movies}>
@@ -38,6 +38,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           </MoviesProvider>
         </PersonsProvider>
       </ThemeProvider>
-    </UserProvider>
+    </AuthProvider>
   );
 }

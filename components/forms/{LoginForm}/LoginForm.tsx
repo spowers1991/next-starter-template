@@ -4,7 +4,7 @@ import { useState } from "react";
 import { loginUser } from "@/lib/supabase/actions/loginUser";
 import { handleFormSubmit } from "@/lib/forms/actions/handleFormSubmit";
 
-import { useUser } from "@/services/[Users]/{User}/state/UserContext";
+import { useAuth } from "@/lib/supabase/auth/state/AuthContext";
 import { useRedirect } from "@/lib/next/router/hooks/useRedirect";
 
 import Form from "@/components/html/{Form}/Form";
@@ -16,7 +16,7 @@ export default function LoginForm() {
   const [message, setMessage] = useState<string | null>(null);
 
   // Redirect to /user if already logged in
-  const { user } = useUser();
+  const { user } = useAuth();
   useRedirect(user, '/user');
 
   const statusMessages: Record<"idle" | "success" | "error" | "loading", string | null> = {
@@ -41,6 +41,7 @@ export default function LoginForm() {
         </p>
       )}
 
+      <FormField label="Username" name="username" type="text" />
       <FormField label="Email" name="email" type="email" />
       <FormField label="Password" name="password" type="password" />
 

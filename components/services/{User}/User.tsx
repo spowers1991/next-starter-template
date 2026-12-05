@@ -1,6 +1,6 @@
 "use client";
 
-import { useUser } from '@/services/[Users]/{User}/state/UserContext';
+import { useAuth } from '@/lib/supabase/auth/state/AuthContext';
 import { supabase } from "@/lib/supabase/supabaseClient";
 
 import Button from "@/components/html/{Button}/Button";
@@ -8,7 +8,7 @@ import LoginForm from "@/components/forms/{LoginForm}/LoginForm";
 
 export default function User() {
 
-  const { user } = useUser();
+  const { user } = useAuth();
 
   return (
     user ? 

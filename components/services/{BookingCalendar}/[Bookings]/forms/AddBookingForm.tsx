@@ -6,6 +6,7 @@ import Button from "@/components/html/{Button}/Button";
 import { createBooking } from "@/lib/bookings/@actions/create/createBooking";
 import { useBookings } from "@/lib/bookings/state/BookingContext";
 import { toDateKey } from "@/lib/calendar/helpers/toDateKey";
+import { useAuth } from "@/lib/supabase/auth/state/AuthContext";
 
 interface AddBookingFormProps {
   event: {
@@ -18,6 +19,8 @@ interface AddBookingFormProps {
 
 function AddBookingForm({ event }: AddBookingFormProps) {
   const { BOOKINGS_setBookings } = useBookings();
+  const { user } = useAuth();
+  console.log(user)
   const dateValue = event.date instanceof Date ? toDateKey(event.date) : event.date ?? "";
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
@@ -31,7 +34,7 @@ function AddBookingForm({ event }: AddBookingFormProps) {
 
   return (
     <Form onSubmit={handleSubmit}>
-      <FormField label="Name" name="name" required />
+      <FormField key={`${user?.id ?? "guest"}:${user?.id ?? "guest"}`} label="Name" name="name" value={user?.email ?? ""}  required />
       <FormField
         label="Event Name"
         name="eventName"
