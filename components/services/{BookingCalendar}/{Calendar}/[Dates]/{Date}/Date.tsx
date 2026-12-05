@@ -22,11 +22,12 @@ function Date({ selectedDate }: DateProps) {
   
   return (
     <div className="p-4 border rounded">
-      <b>
-        {selectedDate ? selectedDate.toDateString() : "Not Selected"}
-      </b>
-
-      <ul className="grid grid-cols-1 gap-3">
+      <div className="bg-[green] rounded w-fit p-2 mb-4">
+        <b className=" text-white text-2xl">
+          {selectedDate ? selectedDate.toDateString() : "Not Selected"}
+        </b>
+      </div>
+      <ul className="grid grid-cols-3 gap-3">
         {dateEvents.map((event, i) => (
           <Event key={i} event={event} />
         ))}

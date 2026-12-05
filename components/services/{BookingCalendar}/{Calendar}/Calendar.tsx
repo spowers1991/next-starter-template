@@ -29,10 +29,12 @@ function Calendar() {
         onSelect={handleSelect}
         //disabled={disabledDates}
       />
-      
+
+    <div className="mt-4">
       <Button onClick={() => setSelected(undefined)}>
         Clear Selection
       </Button>
+    </div>
       
       <Dates selectedDates={rangeToDates(selected)} />
     </>
